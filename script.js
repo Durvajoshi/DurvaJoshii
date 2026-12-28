@@ -1,6 +1,5 @@
 // Background colour follows whichever section is in view
 const root = document.documentElement;
-const sections = document.querySelectorAll('[data-bg]');
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -9,7 +8,7 @@ const io = new IntersectionObserver(entries => {
     }
   });
 }, { rootMargin: '-45% 0px -45% 0px' });
-sections.forEach(s => io.observe(s));
+document.querySelectorAll('[data-bg]').forEach(s => io.observe(s));
 
 // Hero arches drift with the pointer
 const arches = document.querySelectorAll('.hero-arches .arch');

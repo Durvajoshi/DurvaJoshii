@@ -21,12 +21,11 @@ h1 span:nth-child(2){font-family:var(--serif);font-weight:400;font-style:italic;
 
 .hero-arches{position:relative;height:min(78vh,640px)}
 .arch{overflow:hidden;border-radius:999px 999px 14px 14px;background:rgba(0,0,0,.15)}
-.hero-arches .arch{position:absolute;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.hero-arches .arch{position:absolute;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s ease-out}
 .a1{width:46%;height:72%;left:0;bottom:0}
 .a2{width:42%;height:64%;left:30%;top:0;animation-delay:.25s!important}
 .a3{width:40%;height:56%;right:0;bottom:6%;animation-delay:.5s!important}
 @keyframes rise{from{clip-path:inset(100% 0 0 0);transform:translateY(40px)}to{clip-path:inset(0);transform:none}}
-.hero-arches .arch{transition:transform .2s ease-out}
 
 .marquee{background:var(--gold);color:#2B1240;overflow:hidden;white-space:nowrap;padding:.8rem 0;font:italic 1.8rem var(--serif)}
 .track{display:inline-flex;animation:slide 28s linear infinite}
@@ -39,11 +38,12 @@ h1 span:nth-child(2){font-family:var(--serif);font-weight:400;font-style:italic;
 .look{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(1.5rem,5vw,5rem);padding:5rem clamp(1rem,4vw,3rem)}
 .look.flip .frames{order:2}
 .frames{display:grid;gap:1rem;max-width:560px;width:100%;margin-inline:auto}
-.frames.two{grid-template-columns:1fr 1fr;align-items:start}
-.frames .arch{aspect-ratio:3/4.2;cursor:zoom-in;transition:transform .5s}
+.frames.two,.frames.three{grid-template-columns:1fr 1fr;align-items:start}
+.frames .arch{aspect-ratio:3/4.2;cursor:zoom-in}
 .frames .arch img{transition:transform .8s}
 .frames .arch:hover img{transform:scale(1.06)}
-.frames.two .low{margin-top:3rem}
+.frames .low{margin-top:3rem}
+.frames.three .wide{grid-column:1/-1;aspect-ratio:1/1.05;margin-top:0}
 .frames.one .arch{aspect-ratio:3/4.4}
 .copy h2{font-weight:800;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.92;letter-spacing:-.035em;margin-bottom:1.2rem}
 .copy p{max-width:38ch}
@@ -53,8 +53,6 @@ h1 span:nth-child(2){font-family:var(--serif);font-weight:400;font-style:italic;
 .contact h2{font:400 clamp(2.4rem,7vw,6rem)/.98 var(--serif);max-width:16ch}
 .contact p{max-width:44ch}
 .links{display:flex;flex-wrap:wrap;gap:1rem}
-.contact .btn{background:#F2B21C}
-.contact .btn.ghost{background:transparent}
 footer{margin-top:auto;padding-top:4rem;font-size:.9rem;opacity:.7}
 
 .lightbox{position:fixed;inset:0;background:rgba(10,10,10,.92);display:grid;place-items:center;z-index:50;padding:1rem}
